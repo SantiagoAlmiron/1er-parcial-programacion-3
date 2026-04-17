@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito | Food Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Tu pedido</p>
+        <h1>Carrito</h1>
+        <p class="site-copy">
+          Revisá los productos agregados antes de confirmar tu orden.
+        </p>
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="nav-product-link" href="../home/home.html">Productos</a>
+        <details class="nav-dropdown">
+          <summary class="hamburger-button" aria-label="Abrir menu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </summary>
+          <div class="dropdown-menu">
+            <a href="../../auth/login/login.html">Login</a>
+            <a href="../../admin/home/home.html">Panel Admin</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main class="cart-layout">
+      <section class="panel cart-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Detalle</p>
+            <h2>Productos agregados</h2>
+          </div>
+          <p id="cantidad-total-carrito" class="section-copy">0 producto(s)</p>
+        </div>
+
+        <div id="lista-carrito" class="cart-list" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel cart-summary">
+        <p class="eyebrow">Resumen</p>
+        <h2>Total</h2>
+        <div class="summary-row">
+          <span>Productos</span>
+          <strong id="resumen-cantidad-carrito">0</strong>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Importe</span>
+          <strong id="resumen-total-carrito">$0</strong>
+        </div>
+        <button type="button" id="vaciar-carrito">Vaciar carrito</button>
+        <a class="cart-link" href="../home/home.html">Seguir comprando</a>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Food Store. Todos los derechos reservados.</p>
+      <p>Contacto: info@foodstore.com</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./cart.ts"></script>
+</body>
+</html>

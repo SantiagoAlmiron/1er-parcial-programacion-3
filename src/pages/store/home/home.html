@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Fast food, sin hardcodear</p>
+        <h1>Food Store</h1>
+        <p class="site-copy">
+          Catálogo dinámico generado con JavaScript a partir de arrays y objetos.
+        </p>
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="nav-product-link" href="#contenedor-productos">Productos</a>
+        <button type="button" id="boton-carrito" class="cart-button" aria-label="Ir al carrito">
+          <span class="cart-icon" aria-hidden="true">&#128722;</span>
+          <span>Carrito</span>
+          <span id="contador-carrito" class="cart-count">0</span>
+        </button>
+        <details class="nav-dropdown">
+          <summary class="hamburger-button" aria-label="Abrir menu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </summary>
+          <div class="dropdown-menu">
+            <a href="#">Inicio</a>
+            <a href="../../auth/login/login.html">Login</a>
+            <a href="../../admin/home/home.html">Panel Admin</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <div class="layout-grid">
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Categorías</h2>
+          <p class="section-copy">Filtrá el catálogo por tipo de producto.</p>
+          <ul id="lista-categorias" class="category-list"></ul>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="hero panel">
+          <div>
+            <p class="eyebrow">Catálogo interactivo</p>
+            <h2>Productos destacados</h2>
+            <p class="section-copy">
+              Usá el buscador o elegí una categoría para recorrer el menú.
+            </p>
+          </div>
+
+          <form id="form-busqueda" class="search-form" action="#" method="get">
+            <label for="buscar" class="sr-only">Buscar producto</label>
+            <input
+              type="search"
+              id="buscar"
+              name="buscar"
+              placeholder="Buscar productos..."
+            >
+            <button type="submit">Buscar</button>
+          </form>
+        </section>
+
+        <section class="panel product-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Menú disponible</p>
+              <h2>Elegí tu próxima orden</h2>
+            </div>
+            <p id="resumen-productos" class="section-copy"></p>
+          </div>
+
+          <section id="contenedor-productos" class="product-grid" aria-live="polite"></section>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>© 2026 Food Store. Todos los derechos reservados.</p>
+      <p>Contacto: info@foodstore.com</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./home.ts"></script>
+</body>
+</html>
